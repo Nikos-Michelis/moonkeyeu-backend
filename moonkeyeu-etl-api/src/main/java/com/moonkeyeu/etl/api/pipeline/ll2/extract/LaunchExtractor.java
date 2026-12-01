@@ -60,6 +60,8 @@ public final class LaunchExtractor implements Extractor {
             sink.emit(Table.NET_PRECISION, precision.id(), precision);
         }
 
+        CommonNode.image(launch, Table.LAUNCH_IMAGES, null, sink, "image");
+
         LaunchRows.Launch launchRow = LaunchRows.Launch.of(launch);
         if (launchRow != null) {
             sink.emit(Table.LAUNCH, launchRow.id(), launchRow);

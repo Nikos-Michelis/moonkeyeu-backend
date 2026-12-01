@@ -49,7 +49,7 @@ public class MediaMigrationService {
 
         /**
          * We prefer infinity loop because we don't know exactly how many images we have to process, and it loops until we don't have anything to process.
-         * <p> Also, retrive image per 500 batches in order to avoid high consumption memory and accumulate all the data in a single List <p/>
+         * <p> Also, retrieve image per 500 batches in order to avoid high consumption memory and accumulate all the data in a single List <p/>
         */
         int migrated = 0;
         while (true) {

@@ -11,6 +11,7 @@ import java.util.List;
 public enum Table {
 
     /* ---- level 0: no outbound foreign keys ---- */
+    LAUNCH_IMAGES("launch_images", 5),
     ROCKET_CONF_IMAGES("rocket_conf_images", 10),
     AGENCY_TYPE("agency_type", 20),
     SPACECRAFT_TYPE("spacecraft_type", 30),

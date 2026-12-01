@@ -147,7 +147,9 @@ public class Launch {
     )
     @BatchSize(size = 20)
     private Set<Programs> programs;
-
+    @ManyToOne(fetch = FetchType.LAZY)
+    @JoinColumn(name = "image_id")
+    private LaunchImages launchImage;
     @ManyToMany(cascade = {CascadeType.PERSIST, CascadeType.MERGE}, fetch = FetchType.LAZY)
     @JoinTable(
             name = "bookmark_list",

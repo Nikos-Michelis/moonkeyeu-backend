@@ -71,8 +71,10 @@ public class LaunchDTO implements DTOEntity {
     private MissionDTO mission;
     @JsonProperty("pad")
     private LaunchPadDTO launchPad;
-    @JsonProperty("image")
+    @JsonProperty("config_image")
     private ImageDTO rocketConfImages;
+    @JsonProperty("launch_image")
+    private ImageDTO launchImage;
     @JsonProperty("programs")
     private Set<ProgramSummarizedDTO> programs;
     @JsonProperty("mission_patches")

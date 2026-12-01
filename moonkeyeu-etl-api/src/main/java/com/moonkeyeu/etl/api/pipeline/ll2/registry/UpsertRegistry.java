@@ -360,6 +360,7 @@ public class UpsertRegistry {
 
 
     private void registerImages() {
+        put(imageUpsert(Table.LAUNCH_IMAGES, null));
         put(imageUpsert(Table.ROCKET_CONF_IMAGES, null));
         put(imageUpsert(Table.AGENCIES_IMAGES, "agency_id"));
         put(imageUpsert(Table.SPACECRAFT_CONF_IMAGES, "spacecraft_conf_id"));
@@ -412,6 +413,7 @@ public class UpsertRegistry {
                 .col("launch_pad_id", LaunchRows.Launch::launchPadId)
                 .col("status_id", LaunchRows.Launch::statusId)
                 .col("net_precision_id", LaunchRows.Launch::netPrecisionId)
+                .col("image_id", LaunchRows.Launch::imageId)
                 .merge());
 
         put(Upsert.<SpacecraftRows.SpacecraftStage>into(Table.SPACECRAFT_STAGE)
