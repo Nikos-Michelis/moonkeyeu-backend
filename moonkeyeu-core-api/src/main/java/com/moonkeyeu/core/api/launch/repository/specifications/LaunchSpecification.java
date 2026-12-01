@@ -27,6 +27,7 @@ public class LaunchSpecification {
                 root.fetch("missionPatches", JoinType.LEFT);
                 root.fetch("videoUrls", JoinType.LEFT);
                 root.fetch("infoUrls", JoinType.LEFT);
+                root.fetch("launchImage", JoinType.LEFT);
             }
 
             return builder.conjunction(); // where = 1 = 1
