@@ -41,13 +41,16 @@ public class PublicControllerIT {
                         .setResponseCode(200)
                         .addHeader("Content-Type", "application/json")
                         .setBody("""
-                                {
-                                  "date": "%s",
-                                  "title": "Test APOD",
-                                  "explanation": "Test explanation",
-                                  "media_type": "image",
-                                  "url": "https://example.com/apod.jpg"
-                                }
+                                [
+                                  {
+                                    "date": "%s",
+                                    "title": "Test APOD",
+                                    "explanation": "Test explanation",
+                                    "media_type": "image",
+                                    "hdurl": "https://example.com/apod.jpg",
+                                    "url": "https://example.com/apod"
+                                  }
+                                ]
                                 """.formatted(LocalDate.now()));
             }
         });
@@ -61,7 +64,6 @@ public class PublicControllerIT {
     @DynamicPropertySource
     static void nasaApodProperties(DynamicPropertyRegistry registry) {
         registry.add("application.api.nasa-apod.url", () -> nasaApodMock.url("/").toString());
-        registry.add("application.api.nasa-apod.key", () -> "test-key");
     }
 
     @AfterAll

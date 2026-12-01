@@ -42,8 +42,8 @@ class NasaApodServiceImplTest {
     @BeforeEach
     void setUp() {
         ReflectionTestUtils.setField(apodService, "mediaType", "image");
-        this.testNasaApodCached = NasaApodDTO.builder().media_type("image").date(LocalDate.now().minusDays(1)).build();
-        this.testNasaApodLatest = NasaApodDTO.builder().media_type("image").date(LocalDate.now()).build();
+        this.testNasaApodCached = NasaApodDTO.builder().mediaType("image").date(LocalDate.now().minusDays(1)).build();
+        this.testNasaApodLatest = NasaApodDTO.builder().mediaType("image").date(LocalDate.now()).build();
     }
 
     @Test
@@ -104,7 +104,7 @@ class NasaApodServiceImplTest {
     @DisplayName("Should not update cache when the fetched media type is not 'image'")
     void shouldNotCacheWhenMediaTypeInvalid() {
         // Given
-        NasaApodDTO latest = NasaApodDTO.builder().media_type("video").date(LocalDate.now()).build();
+        NasaApodDTO latest = NasaApodDTO.builder().mediaType("video").date(LocalDate.now()).build();
         when(cacheManagerUtil.getCacheByName(CacheNames.NASA_APOD_CACHE))
                 .thenReturn(cache);
         when(cache.get("today", NasaApodDTO.class)).thenReturn(null);

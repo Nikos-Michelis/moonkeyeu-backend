@@ -74,8 +74,7 @@ application:
     length: 6
   api:
     nasa-apod:
-      url: https://api.nasa.gov/planetary/apod
-      key: ${NASA_APOD_KEY}
+      url: https://science.nasa.gov/wp-json/wp/v2
       media:
         type: 'image'
 

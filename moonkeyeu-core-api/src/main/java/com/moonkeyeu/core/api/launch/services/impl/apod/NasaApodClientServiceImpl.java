@@ -9,16 +9,12 @@ import org.springframework.beans.factory.annotation.Value;
 import org.springframework.http.HttpStatusCode;
 import org.springframework.stereotype.Service;
 import org.springframework.web.reactive.function.client.WebClient;
-import reactor.core.publisher.Mono;
 
 
 @Service
 @Slf4j
 public class NasaApodClientServiceImpl implements NasaApodClientService {
     private final WebClient webClient;
-
-    @Value("${application.api.nasa-apod.key}")
-    private String apiKey;
 
     @Autowired
     public NasaApodClientServiceImpl(
@@ -34,7 +30,9 @@ public class NasaApodClientServiceImpl implements NasaApodClientService {
     public NasaApodDTO fetchNasaAstronomyPictureOfTheDay() {
         return webClient.get()
                 .uri(uriBuilder -> uriBuilder
-                        .queryParam("api_key", apiKey).build())
+                        .pathSegment("apod-basic")
+                        .queryParam("per_page", 1)
+                        .build())
                 .retrieve()
                 .onStatus(
                         this::isErrorStatus,
@@ -43,10 +41,12 @@ public class NasaApodClientServiceImpl implements NasaApodClientService {
                                         "Error fetching nasa apod data: " + body, clientResponse.statusCode())
                                 )
                 )
-                .bodyToMono(NasaApodDTO.class)
+                .bodyToFlux(NasaApodDTO.class)
+                .next()
                 .doOnError(error -> log.error("Error fetching data: {}", error.getMessage()))
                 .block();
     }
+
     private boolean isErrorStatus(HttpStatusCode response) {
         return response.is4xxClientError() || response.is5xxServerError();
     }

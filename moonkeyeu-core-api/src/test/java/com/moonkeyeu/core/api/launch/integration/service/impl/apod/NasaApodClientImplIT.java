@@ -10,7 +10,6 @@ import okhttp3.mockwebserver.RecordedRequest;
 import org.junit.jupiter.api.*;
 import org.junit.jupiter.api.extension.ExtendWith;
 import org.mockito.junit.jupiter.MockitoExtension;
-import org.springframework.test.util.ReflectionTestUtils;
 import org.springframework.web.reactive.function.client.WebClient;
 
 import java.io.IOException;
@@ -47,7 +46,6 @@ public class NasaApodClientImplIT {
     void setup() {
         String baseUrl = mockBackEnd.url("/").toString();
         nasaApodClientService = new NasaApodClientServiceImpl(WebClient.builder(), baseUrl);
-        ReflectionTestUtils.setField(nasaApodClientService, "apiKey", "test-key");
     }
 
     @AfterAll
@@ -59,11 +57,15 @@ public class NasaApodClientImplIT {
     @DisplayName("Should Return the Latest NASA Astronomy Picture of the Day")
     void shouldFetchApodSuccessfully() throws Exception {
         String mockBody = """
-                {
-                  "title": "Test Title",
-                  "explanation": "Test Explanation",
-                  "url": "https://example.com/image.jpg"
-                }
+                [
+                  {
+                    "title": "Test Title",
+                    "explanation": "Test Explanation",
+                    "media_type": "image",
+                    "hdurl": "https://example.com/image.jpg",
+                    "url": "https://example.com/apod"
+                  }
+                ]
                 """;
 
         mockBackEnd.enqueue(
@@ -76,12 +78,14 @@ public class NasaApodClientImplIT {
         NasaApodDTO result = nasaApodClientService.fetchNasaAstronomyPictureOfTheDay();
         assertThat(result).isNotNull();
         assertThat(result.getTitle()).isEqualTo("Test Title");
+        assertThat(result.getMediaType()).isEqualTo("image");
+        assertThat(result.getHdurl()).isEqualTo("https://example.com/image.jpg");
 
         RecordedRequest request = mockBackEnd.takeRequest();
         assertThat(request.getMethod()).isEqualTo("GET");
         Assertions.assertNotNull(request.getRequestUrl());
-        assertThat(request.getRequestUrl().queryParameter("api_key"))
-                .isEqualTo("test-key");
+        assertThat(request.getRequestUrl().encodedPath()).isEqualTo("/apod-basic");
+        assertThat(request.getRequestUrl().queryParameter("per_page")).isEqualTo("1");
     }
 
     @Test

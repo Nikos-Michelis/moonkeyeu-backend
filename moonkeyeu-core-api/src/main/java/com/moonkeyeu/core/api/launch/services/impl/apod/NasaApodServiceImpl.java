@@ -41,8 +41,8 @@ public class NasaApodServiceImpl implements NasaApodService {
                 throw new NasaApodFetchException("Empty response from NASA APOD");
             }
 
-            if (!mediaType.equals(latest.getMedia_type())) {
-                throw new NasaApodFetchException("Invalid data format: expected 'image' but got '" + latest.getMedia_type() + "'");
+            if (!mediaType.equals(latest.getMediaType())) {
+                throw new NasaApodFetchException("Invalid data format: expected 'image' but got '" + latest.getMediaType() + "'");
             }
 
             if (cached == null || cached.getDate().isBefore(latest.getDate())) {
