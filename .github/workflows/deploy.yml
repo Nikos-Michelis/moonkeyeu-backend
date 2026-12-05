@@ -26,7 +26,7 @@ jobs:
         run: |
           case "$TARGET_ENV" in
             dev)     dir=development ;;
-            stag) dir=staging ;;
+            stag)    dir=staging ;;
             prod)    dir=production ;;
             *) echo "::error::Unknown environment '$TARGET_ENV' (expected dev|stag|prod)"; exit 1 ;;
           esac

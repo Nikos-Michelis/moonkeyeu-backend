@@ -17,7 +17,7 @@ import java.util.Set;
 @Data
 @AllArgsConstructor
 @NoArgsConstructor
-@JsonPropertyOrder({"id", "fullname", "net_precision", "net", "windowStart", "windowEnd", "status", "location", "agency", "image"})
+@JsonPropertyOrder({"id", "fullname", "net_precision", "net", "windowStart", "windowEnd", "status", "location", "agency", "config_image", "launch_image"})
 public class LaunchSummarizedDTO implements DTOEntity {
     @JsonProperty("id")
     private String launchId;
@@ -32,8 +32,10 @@ public class LaunchSummarizedDTO implements DTOEntity {
     private String netName;
     @JsonProperty("status")
     private String statusName;
-    @JsonProperty("image")
+    @JsonProperty("config_image")
     private ImageDTO rocketConfImages;
+    @JsonProperty("launch_image")
+    private ImageDTO launchImage;
     @JsonProperty("video_urls")
     private Set<VideoDTO> videoUrls;
     @JsonProperty("info_urls")

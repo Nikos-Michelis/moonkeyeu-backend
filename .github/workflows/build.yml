@@ -9,6 +9,7 @@ on:
       image_tag:
         description: "Image tag pushed to ECR"
         value: ${{ jobs.build-and-push.outputs.image_tag }}
+
 jobs:
   build-and-push:
     name: Build & Push Docker image to AWS ECR
@@ -58,11 +59,9 @@ jobs:
           ECR_REGISTRY: ${{ steps.login-ecr.outputs.registry }}
           ECR_REPOSITORY: ${{ inputs.module_name }}
           IMAGE_TAG: ${{ steps.versioning.outputs.git-tag }}
-          PROFILE: prod
         working-directory: ./${{ inputs.module_name }}
         run: |
           docker build \
-            --build-arg PROFILE="$PROFILE" \
             --build-arg APP_VERSION="$IMAGE_TAG" \
             -t "$ECR_REGISTRY/$ECR_REPOSITORY:$IMAGE_TAG" .
           docker push "$ECR_REGISTRY/$ECR_REPOSITORY:$IMAGE_TAG"

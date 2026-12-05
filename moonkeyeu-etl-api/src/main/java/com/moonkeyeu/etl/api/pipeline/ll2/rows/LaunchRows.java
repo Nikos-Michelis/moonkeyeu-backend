@@ -64,7 +64,8 @@ public final class LaunchRows {
             Long missionId,
             Long launchPadId,
             Long statusId,
-            Long netPrecisionId
+            Long netPrecisionId,
+            Long imageId
     ) {
 
         public static Launch of(JsonNode node) {
@@ -91,7 +92,8 @@ public final class LaunchRows {
                     JsonParser.id(node, "mission", "id"),
                     JsonParser.id(node, "pad", "id"),
                     JsonParser.id(node, "status", "id"),
-                    JsonParser.id(node, "net_precision", "id"));
+                    JsonParser.id(node, "net_precision", "id"),
+                    JsonParser.id(node, "image", "id"));
         }
     }
 

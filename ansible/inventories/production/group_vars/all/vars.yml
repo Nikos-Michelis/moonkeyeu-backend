@@ -40,6 +40,7 @@ compose_env:
   GOOGLE_CLIENT_SECRET: "{{ vault_google_client_secret }}"
 
   NASA_APOD_KEY: "{{ vault_nasa_apod_key }}"
+  NASA_APOD_VERSION: "{{ vault_nasa_apod_version }}"
   THE_SPACE_DEVS_VERSION: "{{ vault_the_space_devs_version }}"
   THE_SPACE_DEVS_CDN: https://thespacedevs-prod.nyc3.digitaloceanspaces.com/media/images/
 

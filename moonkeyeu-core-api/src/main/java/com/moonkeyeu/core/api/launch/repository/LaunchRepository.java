@@ -58,6 +58,7 @@ public interface LaunchRepository extends JpaRepository<Launch, String>, JpaSpec
             LEFT JOIN FETCH l.launchStatus
             LEFT JOIN FETCH l.infoUrls
             LEFT JOIN FETCH l.videoUrls
+            LEFT JOIN FETCH l.launchImage
             WHERE l.launchId = :launchId
     """)
     Optional<Launch> findLaunchWithLaunchId(@Param("launchId") String launchId);
@@ -105,6 +106,7 @@ public interface LaunchRepository extends JpaRepository<Launch, String>, JpaSpec
       LEFT JOIN FETCH l.launchStatus
       LEFT JOIN FETCH l.infoUrls
       LEFT JOIN FETCH l.videoUrls
+      LEFT JOIN FETCH l.launchImage
       LEFT JOIN FETCH l.bookmarks b
       LEFT JOIN FETCH b.user u
       WHERE l.launchId = :launchId AND b.bookmarkId = :bookmarkId
@@ -154,6 +156,7 @@ public interface LaunchRepository extends JpaRepository<Launch, String>, JpaSpec
         LEFT JOIN FETCH l.launchStatus
         LEFT JOIN FETCH l.infoUrls
         LEFT JOIN FETCH l.videoUrls
+        LEFT JOIN FETCH l.launchImage
         WHERE a.agencyId = :agencyId AND l.net > CURRENT_TIMESTAMP
         ORDER BY l.net ASC
         LIMIT 1
@@ -204,6 +207,7 @@ public interface LaunchRepository extends JpaRepository<Launch, String>, JpaSpec
         LEFT JOIN FETCH l.launchStatus
         LEFT JOIN FETCH l.infoUrls
         LEFT JOIN FETCH l.videoUrls
+        LEFT JOIN FETCH l.launchImage
         WHERE p.programId = :programId AND l.net >= CURRENT_TIMESTAMP
         ORDER BY l.net ASC
         LIMIT 1
@@ -254,6 +258,7 @@ public interface LaunchRepository extends JpaRepository<Launch, String>, JpaSpec
         LEFT JOIN FETCH l.launchStatus
         LEFT JOIN FETCH l.infoUrls
         LEFT JOIN FETCH l.videoUrls
+        LEFT JOIN FETCH l.launchImage
         WHERE lp.launchPadId = :launchPadId AND l.net >= CURRENT_TIMESTAMP
         ORDER BY l.net ASC
         LIMIT 1

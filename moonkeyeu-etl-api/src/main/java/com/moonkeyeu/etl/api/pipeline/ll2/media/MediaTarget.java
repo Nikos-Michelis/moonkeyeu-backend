@@ -8,6 +8,7 @@ import lombok.Getter;
 @Getter
 public enum MediaTarget {
 
+    LAUNCH_IMAGES("launch_images", "image_url", "launch"),
     ROCKET_CONF_IMAGES("rocket_conf_images", "image_url", "rockets"),
     LAUNCH_PAD_IMAGES("launch_pad_images", "image_url", "pads"),
     LAUNCHER_IMAGES("launcher_images", "image_url", "launchers"),

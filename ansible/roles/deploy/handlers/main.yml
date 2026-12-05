@@ -2,5 +2,9 @@
 - name: Compose | Remove unused Docker images
   community.docker.docker_prune:
     images: true
+    images_filters:
+      dangling: false
+      until: 168h
+    builder_cache: true
   become: true
   become_user: "{{ env_user }}"
